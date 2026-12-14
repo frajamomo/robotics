@@ -34,17 +34,17 @@ class AmazonConversion(ConversionStrategy):
     def items(self) -> list:
         return [
             (7, 5),
-            (14, 10),
-            (20, 15),
-            (26, 20),
-            (32, 25),
-            (64, 50),
-            (96, 75),
-            (128, 100),
-            (191, 150),
-            (254, 200),
-            (317, 250),
-            (633, 500)
+            (13, 10),
+            (19, 15),
+            (24, 20),
+            (30, 25),
+            (59, 50),
+            (88, 75),
+            (117, 100),
+            (175, 150),
+            (233, 200),
+            (291, 250),
+            (581, 500)
         ]
 
 
@@ -58,24 +58,41 @@ class MastercardConversion(ConversionStrategy):
     @property
     def items(self) -> list:
         return [
-            (31, 25),
-            (62, 50),
-            (124, 100),
-            (185, 150),
-            (247, 200),
-            (305, 250),
-            (436, 350),
-            (503, 400),
-            (639, 500),
-            (960, 750),
-            (1280, 1000)
+            (23, 20),
+            (29, 25),
+            (57, 50),
+            (114, 100),
+            (170, 150),
+            (227, 200),
+            (280, 250),
+            (400, 350),
+            (462, 400),
+            (587, 500),
+            (882, 750),
+            (1776, 1000)
         ]
+
+class DecathlonConversion(ConversionStrategy):
+    """Decathlon gift card conversion table."""
+
+    @property
+    def name(self) -> str:
+        return "DECATHLON"
+
+    @property
+    def items(self) -> list:
+        return [
+            (31, 25),
+            (62, 50)
+        ]
+
 
 
 # Registry of available conversion strategies
 CONVERSION_STRATEGIES = {
     'amazon': AmazonConversion,
     'mastercard': MastercardConversion,
+    'decathlon': DecathlonConversion,
 }
 
 
